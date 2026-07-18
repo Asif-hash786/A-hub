@@ -1,24 +1,24 @@
-import React, { useEffect } from 'react'
 import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
 const Hero1 = () => {
-  useEffect(() => {
+  useGSAP(() => {
     let tl = gsap.timeline();
-    tl.from('.txt', {
+    tl.from(".txt", {
       y: "30",
       duration: 1,
       opacity: 0,
       stagger: 0.2,
-      ease:"circ.out"
-    })
-  })
+      ease: "circ.out",
+    });
+  },[])
   return (
-    <div className="h-auto w-full bg-[#E9E9E9]">
-      <div className="flex justify-center items-center pt-8 gap-3 text-[14px] font-semibold text-[#222222]">
+    <div className="h-auto w-full bg-primary">
+      <div className="flex justify-center items-center pt-8 gap-3 text-[14px] font-semibold text-secondary">
         <h3 className='txt'>Site of the day</h3>
         <h3 className="outline rounded px-2 txt">Jul 16,2026</h3>
         <h3 className='txt'>Score 7.18 of 10</h3>
       </div>
-      <div className="flex justify-center items-center uppercase font-semibold pt-4 text-[#222222]">
+      <div className="flex justify-center items-center uppercase font-semibold pt-4 text-secondary">
         <h1 className="text-4xl md:text-6xl lg:text-[150px] relative txt">
           Coffeetech
           <span className="absolute lg:text-[150px] font-mono tracking-wider txt">
@@ -26,7 +26,7 @@ const Hero1 = () => {
           </span>
         </h1>
       </div>
-      <div className="flex justify-center items-center gap-12 pt-4 text-[#222222]">
+      <div className="flex justify-center items-center gap-12 pt-4 text-secondary">
         <div className="flex justify-center items-center gap-2">
           <img
             src="https://assets.awwwards.com/awards/media/cache/thumb_user_70/avatar/1422151/62133622816ab576808687.jpg"

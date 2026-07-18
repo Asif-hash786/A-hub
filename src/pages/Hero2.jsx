@@ -5,60 +5,56 @@ import { RiArrowRightLongLine } from '@remixicon/react'
 import { ScrollTrigger } from 'gsap/all';
 gsap.registerPlugin(ScrollTrigger);
 const Hero2 = () => {
-    useGSAP(() => {
-    let tl = gsap.timeline();
-    tl.from(".page .txt", {
+  useGSAP(() => {
+    gsap.from(".page .heading", {
       y: 60,
-      opacity: 0, 
-      duration: 2,
-      stagger:0.5,
-      ease: "power2.out",
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.2,
+      ease: "circ.out",
       scrollTrigger: {
-        trigger: ".page .txt",
+        trigger: ".page .heading",
         scroller: "body",
-        start: "top 75%",
-        end: "bottom 30%",
-        scrub: 2,
+        start: "top 60%",
+        end: "bottom 5%",
+        toggleActions: "play reverse play reverse",
       },
     });
-    tl.from(".page .img", {
-      y: 80,
+    gsap.from(".page .img", {
+      y: "80",
       opacity: 0,
       ease: "circ.out",
-      stagger:0.1,
+      stagger: 0.1,
       scrollTrigger: {
         trigger: ".page .img",
         scroller: "body",
         start: "top 90%",
-        end: "bottom 40%",
-        scrub: 2,
+        end: "bottom 40%"
       },
     });
-    tl.from(".page .txt-2", {
+    gsap.from(".page .txt-2", {
       x: '-70',
       opacity: 0,
-      duration: 0.5,
-      ease: "power2.out",
+      ease: "circ.out",
       scrollTrigger: {
         trigger: ".page .txt-2",
         scroller: "body",
         start: "top 75%",
         end: "bottom 30%",
-        scrub: 1,
       },
     });
-  }, []);
+  },[]);
   return (
     <div className="h-auto w-full text-secondary bg-[#F8F8F8] page">
-      <div className="flex justify-center items-center pt-3 lg:pt-20 txt">
+      <div className="flex justify-center items-center pt-3 lg:pt-20 heading">
         <h3>Latest</h3>
       </div>
-      <div className="flex justify-center items-center mt-3 txt">
+      <div className="flex justify-center items-center mt-3 heading">
         <h1 className="text-5xl md:text-6xl lg:text-9xl font-bold">NOMINEES</h1>
       </div>
       <div className="flex flex-col justify-center items-center mt-3">
-        <h3 className="lg:text-xl txt">Vote for the latest websites on</h3>
-        <h3 className="lg:text-xl txt">Awwwards</h3>
+        <h3 className="lg:text-xl heading">Vote for the latest websites on</h3>
+        <h3 className="lg:text-xl heading">Awwwards</h3>
       </div>
       <div className="grid-cols-1 lg:flex justify-center items-center gap-3 mt-6">
         <div className="px-4 lg:ml-8 img">

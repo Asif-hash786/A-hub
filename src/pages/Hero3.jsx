@@ -10,22 +10,22 @@ import ScrollTrigger from 'gsap/all';
 gsap.registerPlugin(ScrollTrigger);
 const Hero3 = () => {
   useGSAP(() => {
-    let tl = gsap.timeline();
-    tl.from(".main .txt", {
+    gsap.from(".main .heading", {
       x: "-20",
       opacity: 0,
       duration: 0.3,
       stagger: 0.2,
       ease: "circ.out",
       scrollTrigger: {
-        trigger: ".main .txt",
+        trigger: ".main .heading",
         scroller: "body",
         start: "top 75%",
         end: "bottom 10%",
         scrub: 2,
+        toggleActions: "play reverse play reverse",
       },
     });
-    tl.from(".main .img", {
+    gsap.from(".main .img", {
       y: "80",
       opacity: 0,
       duration: 1,
@@ -42,12 +42,12 @@ const Hero3 = () => {
   },[])
   return (
     <div className="text-secondary pt-15 lg:pt-30 bg-[#F8F8F8] main">
-      <div className="lg:ml-8 px-4 txt">
+      <div className="lg:ml-8 px-4 heading">
         <h3>Winners</h3>
       </div>
       <div className="px-4 lg:ml-8 text-3xl lg:text-5xl mt-4 font-bold">
-        <h1 className='txt'>Recent Sites</h1>
-        <h1 className='txt'>of the Day .</h1>
+        <h1 className='heading'>Recent Sites</h1>
+        <h1 className='heading'>of the Day .</h1>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-center items-center mt-6">
         <div className="px-4 lg:ml-8 img">
@@ -301,7 +301,7 @@ const Hero3 = () => {
           </h3>
         </div>
       </div>
-      <div className="lg:flex justify-center items-center mt-5 px-3 py-5">
+      <div className="lg:flex justify-center items-center mt-5 px-3 py-5 txt-2">
         <h3 className="flex justify-center items-center text-[16px]">
           Check out all submitted websites
         </h3>
